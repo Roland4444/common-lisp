@@ -1,10 +1,8 @@
 (in-package :cl-bunny)
 
 (defclass exchange ()
-  ((channel :type channel
-            :initform nil
-            :initarg :channel
-            :reader exchange-channel)
+  ((channel :type (or null cl-bunny::channel) :initform nil :initarg :channel
+         :reader cl-bunny:exchange-channel)
    (name :type string
          :initarg :name
          :reader exchange-name)
