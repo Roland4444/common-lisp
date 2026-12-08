@@ -59,7 +59,7 @@
     (execute-in-connection-thread (connection)
       (let ((channel (make-instance 'channel :connection connection
                                              :id channel-id
-                                             :method-assembler (make-instance 'method-assembler :max-body-size (- (connection-frame-max% connection) 9)))))
+                                             :method-assembler (make-instance 'method-assembler :max-body-size (* 256 1024 1024)))))
         (when on-error
           (event+ (channel-on-error% channel) on-error))
         (connection.register-channel channel)
